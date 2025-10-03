@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juego Tabla del 2</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    h1 { color: darkblue; }
+    button { margin: 10px; padding: 10px 20px; font-size: 16px; }
+    #resultado { font-weight: bold; margin-top: 15px; }
+  </style>
+</head>
+<body>
+  <h1>🎲 Juego de la Tabla del 2 🎲</h1>
+  <p>Elige cómo quieres jugar:</p>
+  <button onclick="iniciar('ordenado')">📑 Ordenado</button>
+  <button onclick="iniciar('aleatorio')">🎲 Aleatorio</button>
+
+  <h2 id="pregunta"></h2>
+  <input type="number" id="respuesta" placeholder="Tu respuesta">
+  <button onclick="verificar()">Responder</button>
+  <p id="resultado"></p>
+
+  <script>
+    const preguntas = [
+      {p:"1 × 2 = ?", r:2},
+      {p:"2 × 2 = ?", r:4},
+      {p:"3 × 2 = ?", r:6},
+      {p:"4 × 2 = ?", r:8},
+      {p:"5 × 2 = ?", r:10},
+      {p:"6 × 2 = ?", r:12},
+      {p:"7 × 2 = ?", r:14},
+      {p:"8 × 2 = ?", r:16},
+      {p:"9 × 2 = ?", r:18},
+      {p:"10 × 2 = ?", r:20}
+    ];
+
+    let modo = "ordenado";
+    let indice = 0;
+    let usados = [];
+
+    function iniciar(seleccion){
+      modo = seleccion;
+      indice = 0;
+      usados = [];
+      mostrarPregunta();
+      document.getElementById("resultado").innerText = "";
+    }
+
+    function mostrarPregunta(){
+      if(modo === "ordenado"){
+        if(indice < preguntas.length){
+          document.getElementById("pregunta").innerText = preguntas[indice].p;
+        } else {
+          document.getElementById("pregunta").innerText = "🎉 ¡Ganaste! Terminaste la tabla del 2.";
+        }
+      } else if(modo === "aleatorio"){
+        if(usados.length === preguntas.length){
+          document.getElementById("pregunta").innerText = "🎉 ¡Ganaste! Terminaste la tabla del 2.";
+        } else {
+          let nueva;
+          do {
+            nueva = Math.floor(Math.random()*preguntas.length);
+          } while(usados.includes(nueva));
+          indice = nueva;
+          document.getElementById("pregunta").innerText = preguntas[indice].p;
+        }
+      }
+    }
+
+    function verificar(){
+      const resp = document.getElementById("respuesta").value;
+      if(parseInt(resp) === preguntas[indice].r){
+        document.getElementById("resultado").innerText = "✅ Correcto!";
+        usados.push(indice);
+        indice++;
+        document.getElementById("respuesta").value = "";
+        setTimeout(mostrarPregunta, 1000);
+      } else {
+        document.getElementById("resultado").innerText = "❌ Incorrecto, inténtalo otra vez.";
+      }
+    }
+  </script>
+</body>
+</html>
